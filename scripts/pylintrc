@@ -1,0 +1,13 @@
+[MASTER]
+init-hook='import sys; sys.path.append("seed")'
+
+[FORMAT]
+max-line-length=100
+
+[MESSAGES CONTROL]
+disable=
+    import-error,
+    wrong-import-position
+
+[DESIGN]
+max-branches=20

@@ -1,0 +1,17 @@
+# SelfOS introspect test server (SSH + mock systemd + HTTP listeners).
+# Credentials: root / root
+# Host port: 2222 -> container 22
+#
+# Start:  make ssh-test
+# Stop:   make ssh-test-down
+
+services:
+  test-server-docker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: selfos/test-ssh-server:latest
+    container_name: test-server-docker
+    hostname: test-server-docker
+    ports:
+      - "2222:22"

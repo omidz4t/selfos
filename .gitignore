@@ -1,0 +1,156 @@
+# =============================================================================
+# SelfOS .gitignore — never commit secrets, DBs, build output, or local hooks
+# =============================================================================
+
+# --- Local git hooks (must stay out of the repo; use `make hooks-install`) ---
+.githooks/
+.git/hooks/
+
+# --- SQLite / databases anywhere (highest priority) ---
+# All extensions & sidecars, including nested paths and backup suffixes
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.db.pre-*
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db-journal
+**/*.sqlite
+**/*.sqlite3
+# Named / backup copies (selfos.db.pre-wipe-*, etc.)
+selfos.db
+selfos.db-*
+selfos.db.*
+**/selfos.db
+**/selfos.db-*
+**/selfos.db.*
+
+# --- Runtime data (job logs, blob storage, local DB copies) ---
+/data/
+frontend/data/
+
+# --- Environment & secrets ---
+.env
+.env.*
+!.env.example
+.direnv/
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# --- Local provider reference material (SDK clones, specs — not committed) ---
+context/
+
+# --- Rust build ---
+**/target/
+**/*.rs.bk
+*.rlib
+*.rmeta
+# Incremental / cargo noise at repo root
+/debug/
+/release/
+
+# --- Frontend / Node / Bun / Vite / TanStack build & deps ---
+**/node_modules/
+frontend/node_modules/
+mcp/node_modules/
+node_modules/
+**/dist/
+**/dist-ssr/
+frontend/dist/
+frontend/dist-ssr/
+**/build/
+**/out/
+frontend/.tanstack/
+frontend/.nitro/
+frontend/.wrangler/
+frontend/.output/
+frontend/.vinxi/
+frontend/.vite/
+**/.vite/
+**/.turbo/
+**/.cache/
+frontend/__unconfig*/
+frontend/todos.json
+frontend/*.local
+*.tsbuildinfo
+
+# WASM demo core build output (make wasm-demo-build / dev-demo-wasm)
+frontend/src/demo/wasm-pkg/*
+!frontend/src/demo/wasm-pkg/.gitkeep
+!frontend/src/demo/wasm-pkg.d.ts
+frontend/public/demo-wasm/*
+!frontend/public/demo-wasm/.gitkeep
+
+# --- Python (scripts, seed, verify) ---
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+**/.venv/
+seed/.venv/
+.tox/
+.nox/
+
+# --- Logs & temp ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.cache/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# --- IDE / editor (user-specific; keep shared settings if needed) ---
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+frontend/.vscode/*
+!frontend/.vscode/settings.json
+
+# --- Test / coverage ---
+coverage/
+**/coverage/
+*.profraw
+*.profdata
+htmlcov/
+.coverage
+lcov.info
+.nyc_output/
+
+# --- Docker / local overrides (keep compose files) ---
+docker-compose.override.yml
+
+# --- Agent session caches (keep committed skills under .grok/skills/) ---
+.grok/sessions/
+.grok/cache/
+.grok/tmp/
+# Generated local MCP client config (absolute paths)
+.cursor/mcp.json
+mcp/mcp.dev.json

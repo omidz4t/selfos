@@ -1,0 +1,73 @@
+[workspace]
+members = [".", "wasm/selfos-demo-core"]
+resolver = "2"
+
+[package]
+name = "selfos-backend"
+version = "0.1.0"
+edition = "2021"
+description = "Personal Life Management App - backend API"
+license = "AGPL-3.0-only"
+default-run = "selfos-backend"
+
+[lib]
+name = "selfos_backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "selfos-backend"
+path = "src/main.rs"
+
+[features]
+default = []
+embed-frontend = ["dep:rust-embed"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+enum_glob_use = "deny"
+redundant_closure_for_method_calls = "warn"
+
+[dependencies]
+axum = { version = "0.8", features = ["macros", "ws", "multipart"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "signal", "io-util", "sync"] }
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "chrono", "json", "migrate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "2"
+utoipa = { version = "5", features = ["axum_extras"] }
+utoipa-swagger-ui = { version = "9", features = ["axum"] }
+russh = "0.61"
+rand = "0.10"
+base64 = "0.22"
+bytes = "1"
+futures-util = "0.3"
+uuid = { version = "1", features = ["v4"] }
+flate2 = "1"
+tar = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json"] }
+url = "2"
+pdf-extract = "0.10.0"
+regex = "1.12.4"
+sha1 = "0.10.6"
+sha2 = "0.10.9"
+hmac = "0.12"
+rust-embed = { version = "8", optional = true }
+ratatui = "0.29"
+crossterm = "0.28"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+hyper = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+tokio-tungstenite = "0.26"
+testcontainers = "0.23"
+base64 = "0.22"
+futures-util = "0.3"
+serde_json = "1"

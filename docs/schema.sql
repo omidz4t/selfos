@@ -1,0 +1,6 @@
+-- SelfOS schema reference pointer
+-- Active SQLite schema: migrations/*.sql (001–041), applied by SQLx in sort order.
+-- Primary bootstrap: migrations/001_schema.sql; later files alter and add tables.
+-- Last updated: 2026-07-13
+--
+-- Do not paste real production dumps here. Human-readable summary: schema.md

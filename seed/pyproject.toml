@@ -1,0 +1,11 @@
+[project]
+name = "selfos-seed"
+version = "0.1.0"
+description = "Bulk Faker seed data for SelfOS SQLite"
+requires-python = ">=3.11"
+dependencies = [
+    "faker>=37.0.0",
+]
+
+[tool.uv]
+package = false

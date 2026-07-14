@@ -1,0 +1,1 @@
+ALTER TABLE ovh_accounts ADD COLUMN consumer_key_expires_at TEXT;
